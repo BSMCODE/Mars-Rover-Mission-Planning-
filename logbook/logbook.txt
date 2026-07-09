@@ -1,0 +1,83 @@
+Use this file to keep your log (see assignment instructions above).
+
+Date 24/10/25, Checkpoints: 1-15
+-Started working in a step by step process
+-First I wanted to succesfully write code to read the binary map file and output the x and y coordinates
+- Wrote function read_mapfile to read the map data and store it in the heap. Printed prompts to check if the 
+code read the map data and allocated memory in the heap succesfully.
+- Used the make file from assignemnt 2, was troubleshooting with the code and got it to work at checkpoin 15. 
+- Wrote code in the main function to print the x y corrdinate from user.
+-Did not pass any test cases yet
+
+TODO: 
+-Write code for task 1 and pass all of its test cases
+-Amend the parity check function and pass all test cases for task 1
+
+
+27/10/25 Checkpoints 16-21
+-The logic I had in my mind for task 1 was: 
+    Loop through map data--> Check For Parity--> If not corrupted, extract data and store in 2D arrays -->If corrupted mark the corrupted cells in a separate 2D array --> Repair corrupted height and terrain type.
+-Added check_parity function to check if a cell is corrupted
+-Added correct_corrupted_cells function to replace a corrupted cell with most commonly occuring value within the surrounding
+neighbour (done using find_mode)
+-Added find_mode function that returns the most commonly occuring value when correcting a coruppted terain/height value.
+-Passed 5 Test Case at Checkpoint 18
+-Altered the check_parity_function so that it counts the number of ones in a byte. If it reutrns a 0, byte is considered as corrupt.
+-Passed all the 8 Test Cases for task 1 (Checkpoint 21)
+--I decided to do make separte files for each function at the end, since I found it more comfortable working with one file during the development process. 
+
+TODO: 
+-Start Task 2 and 3
+
+
+DATE: 09/11/25  checkpoing 26-34
+
+-My logic for Task 2 was:
+    Read stdin --> According to stdin move N/E/S/W --> I wanted to achieve this using two arrays (dx and dy) that can determine the movement based on heading 
+-Wrote variables that needed to be tracked for mode c (current_rover_x and y, heading, total_energy, last_valid_x and y, path_feasible)
+-Used fgets to read input from stdin
+-Used a while loop to read input from stdin untl "end" is recieved from stdin
+-Used two arrays dx and dy to move N/E/S/W according to the heading
+-For moving "forward", wrote code to check bounds, next cells terrain type and absolute difference between topographic height. Also wrote code to 
+calculate the energy required based on terrain type and slope. This was duplicated for "backwards" as well
+-For moving "left" or "right", this was done by dividing the given value by 90 (assumed rover can move in only 90degree intervals) then calculating the corresponding heading.
+Checkpoint 17 passed 17 test cases
+-Changed order of updating position and passed 28 cases (passed all the test cases for task2)
+-Before moving onto the third task, I decided to modularize the code into separate functions, to make it easy for me to work with.
+-Hence separted code into functions:
+    parse_map_data() to decode the binary map data into separate 2D arrays for height, terrain, corruption status, science goals, and rover position
+    apply_error_correction() to apply the correction to the 2D arrays
+    mode_m() to print height, terrain, x and y coordinates
+    mode_c() to check if path is feasible and print enegy value
+    calculate_energy() to calculate engergy
+    mode_valid() check if movements are valid 
+-There was not much to write here, since all I did was create these new functions then cut and paste the specific code section
+-I added alocate_Array function to create the arrays in the heap unlike before where it was permanently stored
+-Also added free_Array function to free the 2d arrays
+-These changes can be seen in Checkpoint 29
+
+-For the last task added a mode_f function that prints if feasible path exist or not
+-Added dfs() function to find the path to the science goal. The Depth First Search code was done very similar to
+the code that was taught in Week 12 lecture.
+-Added a struct to store the science goal x and y coordinates
+-Checkpoint 30 passed 31 test cases.
+-Fixed a small bug in reading argv[] in mode f. 
+-Checkpoint 33 Passed All Test Cases
+
+TODO: 
+-Make code into separate files
+-Add more comments
+
+
+Date: 10/11/25 Checkpoint 35-44
+-Refactored code into modular structure:
+    Created map.c and map.h for map related functions (reading, parsing and error correction)
+    Created mode.c and mode.h for rover navigation modes and pathfinding
+    Created rover.c as main entry point with command line argument handling
+-Added extra comments to all the code
+-Ran code with fsanitize=address in terminal to check for memory leak, found no memory leaks.
+-Checkpoint 43 Passed All Test Cases.
+
+Note: Submission 3 is the final attempt, I did this because my previous submission did not have the .o files in the build folder for some reason.
+
+
